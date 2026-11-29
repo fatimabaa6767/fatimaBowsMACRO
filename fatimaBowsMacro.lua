@@ -41,7 +41,7 @@ end
 UIS.InputBegan:Connect(function(input, gameProcessed)
     if gameProcessed then return end
 
-    -- SNOW: GOLD -> BLUE -> BOARD
+    -- SNOW
     if input.KeyCode == snowButton and canSnow then
         canSnow = false
         task.spawn(function()
@@ -58,7 +58,7 @@ UIS.InputBegan:Connect(function(input, gameProcessed)
         end)
     end
 
-    -- COMBO: L3
+    -- COMBO
     if input.KeyCode == comboButton and canCombo then
         canCombo = false
         task.spawn(function()
@@ -81,7 +81,7 @@ UIS.InputBegan:Connect(function(input, gameProcessed)
         end)
     end
 
-    -- RPG: LB
+    -- RPG LB
     if input.KeyCode == rpgButton and canRPG then
         canRPG = false
         task.spawn(function()
@@ -95,7 +95,7 @@ UIS.InputBegan:Connect(function(input, gameProcessed)
         end)
     end
 
-    -- RPG SLOT 9: DPAD LEFT
+    -- RPG SLOT 9
     if input.KeyCode == grenadeButton and canGrenade then
         canGrenade = false
         task.spawn(function()
@@ -106,7 +106,7 @@ UIS.InputBegan:Connect(function(input, gameProcessed)
         end)
     end
 
-    -- RPG SLOT 0: DPAD RIGHT
+    -- RPG SLOT 0
     if input.KeyCode == taserButton and canTaser then
         canTaser = false
         task.spawn(function()
@@ -117,16 +117,18 @@ UIS.InputBegan:Connect(function(input, gameProcessed)
         end)
     end
 
-    -- DOUBLE RPG: DPAD DOWN
+    -- DOUBLE RPG: SLOT 0 FIRST, THEN SLOT 9
     if input.KeyCode == rpgMacroButton and canRPGMacro then
         canRPGMacro = false
         task.spawn(function()
-            pressKey(Enum.KeyCode.Nine)
-            tapCenter()
-            task.wait(0.02)
-
             pressKey(Enum.KeyCode.Zero)
             tapCenter()
+
+            task.wait(0.12)
+
+            pressKey(Enum.KeyCode.Nine)
+            tapCenter()
+
             task.wait(0.05)
 
             pressKey(Enum.KeyCode.Two)
