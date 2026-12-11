@@ -1,36 +1,40 @@
+-- FATIMABOWSMACRO
+-- Original Controller Setup + Gold/Blue Snow
+
 local UIS = game:GetService("UserInputService")
 local VIM = game:GetService("VirtualInputManager")
 
 local snowButton = Enum.KeyCode.ButtonY
 local comboButton = Enum.KeyCode.ButtonL3
 local rpgButton = Enum.KeyCode.ButtonL1
-local grenadeButton = Enum.KeyCode.DPadLeft
-local taserButton = Enum.KeyCode.DPadRight
-local rpgMacroButton = Enum.KeyCode.DPadDown
+local taserButton = Enum.KeyCode.ButtonR1
+local boardButton = Enum.KeyCode.DPadLeft
+local brassButton = Enum.KeyCode.DPadRight
 
-local snowCooldown = 0.15
+local snowCooldown = 0.2
 local comboCooldown = 0.2
 local rpgCooldown = 0.25
-local grenadeCooldown = 0.25
-local rpgMacroCooldown = 0.3
+local taserCooldown = 0.25
+local boardCooldown = 0.2
+local brassCooldown = 0.2
 
 local canSnow = true
 local canCombo = true
 local canRPG = true
-local canGrenade = true
 local canTaser = true
-local canRPGMacro = true
+local canBoard = true
+local canBrass = true
 
 local function tapCenter()
     local camera = workspace.CurrentCamera
     if not camera then return end
 
     local size = camera.ViewportSize
-    local x = size.X / 2
-    local y = size.Y / 2
+    local tapX = size.X / 2
+    local tapY = size.Y / 2
 
-    VIM:SendMouseButtonEvent(x, y, 0, true, game, 0)
-    VIM:SendMouseButtonEvent(x, y, 0, false, game, 0)
+    VIM:SendMouseButtonEvent(tapX, tapY, 0, true, game, 0)
+    VIM:SendMouseButtonEvent(tapX, tapY, 0, false, game, 0)
 end
 
 local function pressKey(key)
@@ -38,114 +42,134 @@ local function pressKey(key)
     VIM:SendKeyEvent(false, key, false, game)
 end
 
+local function equip(slot)
+    local keys = {
+        [0] = Enum.KeyCode.Zero,
+        [1] = Enum.KeyCode.One,
+        [2] = Enum.KeyCode.Two,
+        [3] = Enum.KeyCode.Three,
+        [4] = Enum.KeyCode.Four,
+        [5] = Enum.KeyCode.Five,
+        [6] = Enum.KeyCode.Six,
+        [7] = Enum.KeyCode.Seven,
+        [8] = Enum.KeyCode.Eight,
+        [9] = Enum.KeyCode.Nine
+    }
+
+    local key = keys[slot]
+    if key then
+        pressKey(key)
+    end
+end
+
+local function returnToBoard()
+    equip(2)
+    tapCenter()
+end
+
 UIS.InputBegan:Connect(function(input, gameProcessed)
     if gameProcessed then return end
 
-    -- SNOW: GOLD -> BLUE -> BOARD
+    -- Y = GOLD SNOW THEN BLUE SNOW
     if input.KeyCode == snowButton and canSnow then
         canSnow = false
 
         task.spawn(function()
-            pressKey(Enum.KeyCode.Three)
+            -- Gold Snow
+            equip(8)
             tapCenter()
 
-            task.wait(0.06)
+            task.wait(0.05)
 
-            pressKey(Enum.KeyCode.Four)
+            -- Blue Snow
+            equip(9)
             tapCenter()
 
-            task.wait(0.04)
+            task.wait(0.05)
 
-            pressKey(Enum.KeyCode.Two)
-            tapCenter()
+            -- Return to Loverboard
+            returnToBoard()
 
             task.wait(snowCooldown)
             canSnow = true
         end)
     end
 
-    -- COMBO: L3
+    -- L3 = WEAPON COMBO
     if input.KeyCode == comboButton and canCombo then
         canCombo = false
+
         task.spawn(function()
-            pressKey(Enum.KeyCode.Five)
-            tapCenter()
-            task.wait(0.05)
-            pressKey(Enum.KeyCode.Six)
-            tapCenter()
-            task.wait(0.05)
-            pressKey(Enum.KeyCode.Seven)
-            tapCenter()
-            task.wait(0.05)
-            pressKey(Enum.KeyCode.Eight)
-            tapCenter()
-            task.wait(0.05)
-            pressKey(Enum.KeyCode.Two)
-            tapCenter()
+            for slot = 4, 7 do
+                equip(slot)
+                tapCenter()
+                task.wait(0.05)
+            end
+
+            returnToBoard()
+
             task.wait(comboCooldown)
             canCombo = true
         end)
     end
 
-    -- RPG: LB
+    -- LB = RPG
     if input.KeyCode == rpgButton and canRPG then
         canRPG = false
+
         task.spawn(function()
-            pressKey(Enum.KeyCode.One)
+            equip(1)
             tapCenter()
+
             task.wait(0.05)
-            pressKey(Enum.KeyCode.Two)
-            tapCenter()
+
+            returnToBoard()
+
             task.wait(rpgCooldown)
             canRPG = true
         end)
     end
 
-    -- GRENADE: DPAD LEFT
-    if input.KeyCode == grenadeButton and canGrenade then
-        canGrenade = false
-        task.spawn(function()
-            pressKey(Enum.KeyCode.Nine)
-            tapCenter()
-            task.wait(0.05)
-            tapCenter()
-            pressKey(Enum.KeyCode.Two)
-            tapCenter()
-            task.wait(grenadeCooldown)
-            canGrenade = true
-        end)
-    end
-
-    -- TASER: DPAD RIGHT
+    -- RB = TASER
     if input.KeyCode == taserButton and canTaser then
         canTaser = false
+
         task.spawn(function()
-            pressKey(Enum.KeyCode.Zero)
+            equip(3)
             tapCenter()
+
             task.wait(0.05)
-            tapCenter()
-            pressKey(Enum.KeyCode.Two)
-            tapCenter()
-            task.wait(grenadeCooldown)
+
+            returnToBoard()
+
+            task.wait(taserCooldown)
             canTaser = true
         end)
     end
 
-    -- RPG MACRO: DPAD DOWN
-    if input.KeyCode == rpgMacroButton and canRPGMacro then
-        canRPGMacro = false
+    -- D-PAD LEFT = LOVERBOARD
+    if input.KeyCode == boardButton and canBoard then
+        canBoard = false
+
         task.spawn(function()
-            pressKey(Enum.KeyCode.Zero)
-            tapCenter()
-            task.wait(0.1)
-            pressKey(Enum.KeyCode.R)
-            task.wait(0.1)
-            pressKey(Enum.KeyCode.Two)
-            tapCenter()
-            task.wait(rpgMacroCooldown)
-            canRPGMacro = true
+            returnToBoard()
+
+            task.wait(boardCooldown)
+            canBoard = true
+        end)
+    end
+
+    -- D-PAD RIGHT = BRASS
+    if input.KeyCode == brassButton and canBrass then
+        canBrass = false
+
+        task.spawn(function()
+            equip(0)
+
+            task.wait(brassCooldown)
+            canBrass = true
         end)
     end
 end)
 
-print("Fatima Baddies Macro Loaded!")
+print("FatimaBowsMacro loaded!")
