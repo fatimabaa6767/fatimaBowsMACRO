@@ -1,4 +1,3 @@
-
 local UIS = game:GetService("UserInputService")
 local VIM = game:GetService("VirtualInputManager")
 
@@ -22,8 +21,7 @@ local canGrenade = true
 local canTaser = true
 local canRPGMacro = true
 
--- CLOSE + DIRECT + PARALLEL SNOW
--- All 3 are on the exact same Y level.
+-- Very close diagonal, parallel snow positions
 local function snowTap(xOffset, yOffset)
     local camera = workspace.CurrentCamera
     local size = camera.ViewportSize
@@ -54,23 +52,20 @@ end
 UIS.InputBegan:Connect(function(input, gameProcessed)
     if gameProcessed then return end
 
-    -- SNOW: CLOSE + DIRECT + PARALLEL
+    -- SNOW: very close diagonal, parallel
     if input.KeyCode == snowButton and canSnow then
         canSnow = false
 
-        -- Left snow
         pressKey(Enum.KeyCode.Three)
-        snowTap(-10, 0)
+        snowTap(-5, -45)
 
         task.wait(0.05)
 
-        -- Right snow
         pressKey(Enum.KeyCode.Four)
-        snowTap(10, 0)
+        snowTap(5, -15)
 
         task.wait(0.05)
 
-        -- Center snow
         pressKey(Enum.KeyCode.Two)
         snowTap(0, 0)
 
@@ -79,7 +74,6 @@ UIS.InputBegan:Connect(function(input, gameProcessed)
         end)
     end
 
-    -- COMBO
     if input.KeyCode == comboButton and canCombo then
         canCombo = false
 
@@ -111,7 +105,6 @@ UIS.InputBegan:Connect(function(input, gameProcessed)
         end)
     end
 
-    -- RPG
     if input.KeyCode == rpgButton and canRPG then
         canRPG = false
 
@@ -128,7 +121,6 @@ UIS.InputBegan:Connect(function(input, gameProcessed)
         end)
     end
 
-    -- GRENADE
     if input.KeyCode == grenadeButton and canGrenade then
         canGrenade = false
 
@@ -147,7 +139,6 @@ UIS.InputBegan:Connect(function(input, gameProcessed)
         end)
     end
 
-    -- TASER
     if input.KeyCode == taserButton and canTaser then
         canTaser = false
 
@@ -166,7 +157,6 @@ UIS.InputBegan:Connect(function(input, gameProcessed)
         end)
     end
 
-    -- RPG MACRO
     if input.KeyCode == rpgMacroButton and canRPGMacro then
         canRPGMacro = false
 
