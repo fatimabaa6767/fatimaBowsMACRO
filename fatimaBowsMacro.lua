@@ -21,11 +21,22 @@ local canGrenade = true
 local canTaser = true
 local canRPGMacro = true
 
+-- Snow: higher/lower with a tight V
+local function snowTap(xOffset, yOffset)
+    local camera = workspace.CurrentCamera
+    local size = camera.ViewportSize
+
+    local x = (size.X / 2) + xOffset
+    local y = (size.Y / 2) + yOffset
+
+    VIM:SendMouseButtonEvent(x, y, 0, true, game, 0)
+    VIM:SendMouseButtonEvent(x, y, 0, false, game, 0)
+end
+
 local function tapCenter()
     local camera = workspace.CurrentCamera
-    if not camera then return end
-
     local size = camera.ViewportSize
+
     local x = size.X / 2
     local y = size.Y / 2
 
@@ -41,133 +52,128 @@ end
 UIS.InputBegan:Connect(function(input, gameProcessed)
     if gameProcessed then return end
 
-    -- SNOW: Y
+    -- SNOW: higher/lower + tight V
     if input.KeyCode == snowButton and canSnow then
         canSnow = false
 
-        task.spawn(function()
-            -- Gold snow first
-            pressKey(Enum.KeyCode.Three)
-            tapCenter()
+        pressKey(Enum.KeyCode.Three)
+        snowTap(-7, -55)
 
-            task.wait(0.30)
+        task.wait(0.05)
 
-            -- Blue snow second
-            pressKey(Enum.KeyCode.Four)
-            tapCenter()
+        pressKey(Enum.KeyCode.Four)
+        snowTap(7, -5)
 
-            -- Immediately return to Loverboard
-            pressKey(Enum.KeyCode.Two)
-            tapCenter()
+        task.wait(0.05)
 
-            task.wait(snowCooldown)
+        pressKey(Enum.KeyCode.Two)
+        snowTap(0, 0)
+
+        task.delay(snowCooldown, function()
             canSnow = true
         end)
     end
 
-    -- COMBO: L3
     if input.KeyCode == comboButton and canCombo then
         canCombo = false
 
-        task.spawn(function()
-            pressKey(Enum.KeyCode.Five)
-            tapCenter()
-            task.wait(0.05)
+        pressKey(Enum.KeyCode.Five)
+        tapCenter()
 
-            pressKey(Enum.KeyCode.Six)
-            tapCenter()
-            task.wait(0.05)
+        task.wait(0.05)
 
-            pressKey(Enum.KeyCode.Seven)
-            tapCenter()
-            task.wait(0.05)
+        pressKey(Enum.KeyCode.Six)
+        tapCenter()
 
-            pressKey(Enum.KeyCode.Eight)
-            tapCenter()
-            task.wait(0.05)
+        task.wait(0.05)
 
-            pressKey(Enum.KeyCode.Two)
-            tapCenter()
+        pressKey(Enum.KeyCode.Seven)
+        tapCenter()
 
-            task.wait(comboCooldown)
+        task.wait(0.05)
+
+        pressKey(Enum.KeyCode.Eight)
+        tapCenter()
+
+        task.wait(0.05)
+
+        pressKey(Enum.KeyCode.Two)
+        tapCenter()
+
+        task.delay(comboCooldown, function()
             canCombo = true
         end)
     end
 
-    -- RPG: LB
     if input.KeyCode == rpgButton and canRPG then
         canRPG = false
 
-        task.spawn(function()
-            pressKey(Enum.KeyCode.One)
-            tapCenter()
-            task.wait(0.05)
+        pressKey(Enum.KeyCode.One)
+        tapCenter()
 
-            pressKey(Enum.KeyCode.Two)
-            tapCenter()
+        task.wait(0.05)
 
-            task.wait(rpgCooldown)
+        pressKey(Enum.KeyCode.Two)
+        tapCenter()
+
+        task.delay(rpgCooldown, function()
             canRPG = true
         end)
     end
 
-    -- GRENADE: DPAD LEFT
     if input.KeyCode == grenadeButton and canGrenade then
         canGrenade = false
 
-        task.spawn(function()
-            pressKey(Enum.KeyCode.Nine)
-            tapCenter()
-            task.wait(0.05)
+        pressKey(Enum.KeyCode.Nine)
+        tapCenter()
 
-            tapCenter()
-            pressKey(Enum.KeyCode.Two)
-            tapCenter()
+        task.wait(0.05)
 
-            task.wait(grenadeCooldown)
+        tapCenter()
+
+        pressKey(Enum.KeyCode.Two)
+        tapCenter()
+
+        task.delay(grenadeCooldown, function()
             canGrenade = true
         end)
     end
 
-    -- TASER: DPAD RIGHT
     if input.KeyCode == taserButton and canTaser then
         canTaser = false
 
-        task.spawn(function()
-            pressKey(Enum.KeyCode.Zero)
-            tapCenter()
-            task.wait(0.05)
+        pressKey(Enum.KeyCode.Zero)
+        tapCenter()
 
-            tapCenter()
-            pressKey(Enum.KeyCode.Two)
-            tapCenter()
+        task.wait(0.05)
 
-            task.wait(grenadeCooldown)
+        tapCenter()
+
+        pressKey(Enum.KeyCode.Two)
+        tapCenter()
+
+        task.delay(grenadeCooldown, function()
             canTaser = true
         end)
     end
 
-    -- RPG MACRO: DPAD DOWN
     if input.KeyCode == rpgMacroButton and canRPGMacro then
         canRPGMacro = false
 
-        task.spawn(function()
-            pressKey(Enum.KeyCode.Zero)
-            tapCenter()
+        pressKey(Enum.KeyCode.Zero)
+        tapCenter()
 
-            task.wait(0.1)
+        task.wait(0.1)
 
-            pressKey(Enum.KeyCode.R)
+        pressKey(Enum.KeyCode.R)
 
-            task.wait(0.1)
+        task.wait(0.1)
 
-            pressKey(Enum.KeyCode.Two)
-            tapCenter()
+        pressKey(Enum.KeyCode.Two)
+        tapCenter()
 
-            task.wait(rpgMacroCooldown)
+        task.delay(rpgMacroCooldown, function()
             canRPGMacro = true
         end)
     end
 end)
-
-print("Fatima Baddies Macro Loaded!")
