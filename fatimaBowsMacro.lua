@@ -1,3 +1,4 @@
+
 local UIS = game:GetService("UserInputService")
 local VIM = game:GetService("VirtualInputManager")
 
@@ -21,7 +22,7 @@ local canGrenade = true
 local canTaser = true
 local canRPGMacro = true
 
--- Tight, slightly higher V-shaped snow positions
+-- Lower, flatter, more parallel snow positions
 local function snowTap(xOffset, yOffset)
     local camera = workspace.CurrentCamera
     local size = camera.ViewportSize
@@ -52,22 +53,22 @@ end
 UIS.InputBegan:Connect(function(input, gameProcessed)
     if gameProcessed then return end
 
-    -- SNOW: tight V, slightly higher
+    -- SNOW: flatter V, closer to parallel
     if input.KeyCode == snowButton and canSnow then
         canSnow = false
 
         pressKey(Enum.KeyCode.Three)
-        snowTap(-12, -45)
+        snowTap(-20, -15)
 
         task.wait(0.05)
 
         pressKey(Enum.KeyCode.Four)
-        snowTap(12, -45)
+        snowTap(20, -15)
 
         task.wait(0.05)
 
         pressKey(Enum.KeyCode.Two)
-        snowTap(0, -20)
+        snowTap(0, -10)
 
         task.delay(snowCooldown, function()
             canSnow = true
