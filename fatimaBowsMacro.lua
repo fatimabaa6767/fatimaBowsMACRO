@@ -51,17 +51,17 @@ end
 UIS.InputBegan:Connect(function(input, gameProcessed)
     if gameProcessed then return end
 
-    -- SNOW: higher/lower with a tight V
+    -- SNOW: slightly spaced, parallel
     if input.KeyCode == snowButton and canSnow then
         canSnow = false
 
         pressKey(Enum.KeyCode.Three)
-        snowTap(-7, -55)
+        snowTap(-8, -55)
 
         task.wait(0.05)
 
         pressKey(Enum.KeyCode.Four)
-        snowTap(7, -5)
+        snowTap(8, -25)
 
         task.wait(0.05)
 
