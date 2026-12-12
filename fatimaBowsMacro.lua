@@ -1,4 +1,4 @@
-```lua
+
 local UIS = game:GetService("UserInputService")
 local VIM = game:GetService("VirtualInputManager")
 
