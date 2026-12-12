@@ -53,30 +53,24 @@ end
 UIS.InputBegan:Connect(function(input, gameProcessed)
     if gameProcessed then return end
 
-    -- SNOW: CLOSE + DIRECT + PARALLEL
-    if input.KeyCode == snowButton and canSnow then
-        canSnow = false
+-- SUBTLE V SNOW
+-- Close together, shallow V, nearly parallel.
 
-        -- Left snow
-        pressKey(Enum.KeyCode.Three)
-        snowTap(-10, 0)
+-- Left snow
+pressKey(Enum.KeyCode.Three)
+snowTap(-5, -3)
 
-        task.wait(0.05)
+task.wait(0.05)
 
-        -- Right snow
-        pressKey(Enum.KeyCode.Four)
-        snowTap(10, 0)
+-- Right snow
+pressKey(Enum.KeyCode.Four)
+snowTap(5, -3)
 
-        task.wait(0.05)
+task.wait(0.05)
 
-        -- Center snow
-        pressKey(Enum.KeyCode.Two)
-        snowTap(0, 0)
-
-        task.delay(snowCooldown, function()
-            canSnow = true
-        end)
-    end
+-- Center snow
+pressKey(Enum.KeyCode.Two)
+snowTap(0, 0)
 
     -- COMBO
     if input.KeyCode == comboButton and canCombo then
