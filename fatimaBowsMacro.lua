@@ -14,6 +14,9 @@ local rpgCooldown = 0.25
 local grenadeCooldown = 0.25
 local rpgMacroCooldown = 0.3
 
+-- Delay between the two snow shots
+local snowShotDelay = 0.08
+
 local canSnow = true
 local canCombo = true
 local canRPG = true
@@ -48,18 +51,19 @@ UIS.InputBegan:Connect(function(input, gameProcessed)
     -- SNOW
     -- WIDER PARALLEL
     -- SAME HEIGHT
+    -- SHOOT SEPARATELY, ONE AFTER THE OTHER
     if input.KeyCode == snowButton and canSnow then
         canSnow = false
 
         task.spawn(function()
-            -- LEFT SNOW
+            -- FIRST SNOW
             pressKey(Enum.KeyCode.Three)
             tapAtOffset(-15, -35)
 
-            -- VERY CLOSE TIMING
-            task.wait(0.01)
+            -- WAIT SO THE FIRST SNOW FIRES BEFORE THE SECOND
+            task.wait(snowShotDelay)
 
-            -- RIGHT SNOW
+            -- SECOND SNOW
             pressKey(Enum.KeyCode.Four)
             tapAtOffset(15, -35)
 
