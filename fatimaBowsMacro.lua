@@ -22,7 +22,7 @@ local canGrenade = true
 local canTaser = true
 local canRPGMacro = true
 
--- Snow tap positions
+-- TAP POSITIONS
 local function tapAtOffset(offsetX, offsetY)
     local camera = workspace.CurrentCamera
     local size = camera.ViewportSize
@@ -50,19 +50,16 @@ UIS.InputBegan:Connect(function(input, gameProcessed)
     if input.KeyCode == snowButton and canSnow then
         canSnow = false
 
-        -- TOP SNOW
         pressKey(Enum.KeyCode.Three)
-        tapAtOffset(-55, -18)
+        tapAtOffset(-12, -5)
 
         task.wait(0.05)
 
-        -- BOTTOM SNOW
         pressKey(Enum.KeyCode.Four)
-        tapAtOffset(25, -18)
+        tapAtOffset(12, -5)
 
         task.wait(0.05)
 
-        -- Return to slot 2
         pressKey(Enum.KeyCode.Two)
         tapCenter()
 
