@@ -1,4 +1,3 @@
-
 local UIS = game:GetService("UserInputService")
 local VIM = game:GetService("VirtualInputManager")
 
@@ -22,7 +21,8 @@ local canGrenade = true
 local canTaser = true
 local canRPGMacro = true
 
--- Lower, flatter, more parallel snow positions
+-- PARALLEL SNOW POSITIONS
+-- All three are at the same height: no V shape
 local function snowTap(xOffset, yOffset)
     local camera = workspace.CurrentCamera
     local size = camera.ViewportSize
@@ -53,28 +53,29 @@ end
 UIS.InputBegan:Connect(function(input, gameProcessed)
     if gameProcessed then return end
 
-    -- SNOW: flatter V, closer to parallel
+    -- SNOW: PARALLEL / FLAT
     if input.KeyCode == snowButton and canSnow then
         canSnow = false
 
         pressKey(Enum.KeyCode.Three)
-        snowTap(-20, -15)
+        snowTap(-20, -12)
 
         task.wait(0.05)
 
         pressKey(Enum.KeyCode.Four)
-        snowTap(20, -15)
+        snowTap(20, -12)
 
         task.wait(0.05)
 
         pressKey(Enum.KeyCode.Two)
-        snowTap(0, -10)
+        snowTap(0, -12)
 
         task.delay(snowCooldown, function()
             canSnow = true
         end)
     end
 
+    -- COMBO
     if input.KeyCode == comboButton and canCombo then
         canCombo = false
 
@@ -106,6 +107,7 @@ UIS.InputBegan:Connect(function(input, gameProcessed)
         end)
     end
 
+    -- RPG
     if input.KeyCode == rpgButton and canRPG then
         canRPG = false
 
@@ -122,6 +124,7 @@ UIS.InputBegan:Connect(function(input, gameProcessed)
         end)
     end
 
+    -- GRENADE
     if input.KeyCode == grenadeButton and canGrenade then
         canGrenade = false
 
@@ -140,6 +143,7 @@ UIS.InputBegan:Connect(function(input, gameProcessed)
         end)
     end
 
+    -- TASER
     if input.KeyCode == taserButton and canTaser then
         canTaser = false
 
@@ -158,6 +162,7 @@ UIS.InputBegan:Connect(function(input, gameProcessed)
         end)
     end
 
+    -- RPG MACRO
     if input.KeyCode == rpgMacroButton and canRPGMacro then
         canRPGMacro = false
 
