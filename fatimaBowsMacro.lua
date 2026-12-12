@@ -46,22 +46,24 @@ end
 UIS.InputBegan:Connect(function(input, gameProcessed)
     if gameProcessed then return end
 
-    -- SNOWS: STRAIGHT AND CLOSE
+    -- SNOW: GOLD -> BLUE -> BOARD
     if input.KeyCode == snowButton and canSnow then
         canSnow = false
 
-        pressKey(Enum.KeyCode.Three)
-        tapAtOffset(-5, 0)
+        task.spawn(function()
+            pressKey(Enum.KeyCode.Three)
+            tapCenter()
 
-        task.wait(0.05)
+            task.wait(0.06)
 
-        pressKey(Enum.KeyCode.Four)
-        tapAtOffset(5, 0)
+            pressKey(Enum.KeyCode.Four)
+            tapCenter()
 
-        task.wait(0.05)
+            task.wait(0.04)
 
-        pressKey(Enum.KeyCode.Two)
-        tapCenter()
+            pressKey(Enum.KeyCode.Two)
+            tapCenter()
+        end)
 
         task.delay(snowCooldown, function()
             canSnow = true
@@ -176,3 +178,5 @@ UIS.InputBegan:Connect(function(input, gameProcessed)
         end)
     end
 end)
+
+print("Fatima Baddies Macro Loaded!")
