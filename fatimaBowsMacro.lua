@@ -46,17 +46,17 @@ end
 UIS.InputBegan:Connect(function(input, gameProcessed)
     if gameProcessed then return end
 
-    -- SNOWS
+    -- SNOWS: STRAIGHT AND CLOSE
     if input.KeyCode == snowButton and canSnow then
         canSnow = false
 
         pressKey(Enum.KeyCode.Three)
-        tapAtOffset(-12, -5)
+        tapAtOffset(-5, 0)
 
         task.wait(0.05)
 
         pressKey(Enum.KeyCode.Four)
-        tapAtOffset(12, -5)
+        tapAtOffset(5, 0)
 
         task.wait(0.05)
 
