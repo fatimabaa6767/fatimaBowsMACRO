@@ -21,27 +21,26 @@ local canGrenade = true
 local canTaser = true
 local canRPGMacro = true
 
--- Snow: higher/lower with a tight V
+-- Snow tap with adjustable position
 local function snowTap(xOffset, yOffset)
     local camera = workspace.CurrentCamera
     local size = camera.ViewportSize
 
-    local x = (size.X / 2) + xOffset
-    local y = (size.Y / 2) + yOffset
+    local tapX = (size.X / 2) + xOffset
+    local tapY = (size.Y / 2) + yOffset
 
-    VIM:SendMouseButtonEvent(x, y, 0, true, game, 0)
-    VIM:SendMouseButtonEvent(x, y, 0, false, game, 0)
+    VIM:SendMouseButtonEvent(tapX, tapY, 0, true, game, 0)
+    VIM:SendMouseButtonEvent(tapX, tapY, 0, false, game, 0)
 end
 
 local function tapCenter()
     local camera = workspace.CurrentCamera
     local size = camera.ViewportSize
+    local tapX = size.X / 2
+    local tapY = size.Y / 2
 
-    local x = size.X / 2
-    local y = size.Y / 2
-
-    VIM:SendMouseButtonEvent(x, y, 0, true, game, 0)
-    VIM:SendMouseButtonEvent(x, y, 0, false, game, 0)
+    VIM:SendMouseButtonEvent(tapX, tapY, 0, true, game, 0)
+    VIM:SendMouseButtonEvent(tapX, tapY, 0, false, game, 0)
 end
 
 local function pressKey(key)
@@ -52,7 +51,7 @@ end
 UIS.InputBegan:Connect(function(input, gameProcessed)
     if gameProcessed then return end
 
-    -- SNOW: higher/lower + tight V
+    -- SNOW: higher/lower with a tight V
     if input.KeyCode == snowButton and canSnow then
         canSnow = false
 
