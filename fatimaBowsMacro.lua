@@ -21,26 +21,20 @@ local canGrenade = true
 local canTaser = true
 local canRPGMacro = true
 
--- Snow tap with adjustable position
-local function snowTap(xOffset, yOffset)
+-- Snow tap positions
+local function tapAtOffset(offsetX, offsetY)
     local camera = workspace.CurrentCamera
     local size = camera.ViewportSize
 
-    local tapX = (size.X / 2) + xOffset
-    local tapY = (size.Y / 2) + yOffset
+    local tapX = (size.X / 2) + offsetX
+    local tapY = (size.Y / 2) + offsetY
 
     VIM:SendMouseButtonEvent(tapX, tapY, 0, true, game, 0)
     VIM:SendMouseButtonEvent(tapX, tapY, 0, false, game, 0)
 end
 
 local function tapCenter()
-    local camera = workspace.CurrentCamera
-    local size = camera.ViewportSize
-    local tapX = size.X / 2
-    local tapY = size.Y / 2
-
-    VIM:SendMouseButtonEvent(tapX, tapY, 0, true, game, 0)
-    VIM:SendMouseButtonEvent(tapX, tapY, 0, false, game, 0)
+    tapAtOffset(0, 0)
 end
 
 local function pressKey(key)
@@ -51,28 +45,34 @@ end
 UIS.InputBegan:Connect(function(input, gameProcessed)
     if gameProcessed then return end
 
-    -- SNOW: slightly spaced, parallel
+    -- SNOWS
     if input.KeyCode == snowButton and canSnow then
         canSnow = false
 
+        -- TOP SNOW
+        -- Slightly left and higher
         pressKey(Enum.KeyCode.Three)
-        snowTap(-8, -55)
+        tapAtOffset(-55, -18)
 
         task.wait(0.05)
 
+        -- BOTTOM SNOW
+        -- Slightly right and lower
         pressKey(Enum.KeyCode.Four)
-        snowTap(8, -25)
+        tapAtOffset(25, 8)
 
         task.wait(0.05)
 
+        -- Return to slot 2
         pressKey(Enum.KeyCode.Two)
-        snowTap(0, 0)
+        tapCenter()
 
         task.delay(snowCooldown, function()
             canSnow = true
         end)
     end
 
+    -- COMBO
     if input.KeyCode == comboButton and canCombo then
         canCombo = false
 
@@ -104,6 +104,7 @@ UIS.InputBegan:Connect(function(input, gameProcessed)
         end)
     end
 
+    -- RPG
     if input.KeyCode == rpgButton and canRPG then
         canRPG = false
 
@@ -120,6 +121,7 @@ UIS.InputBegan:Connect(function(input, gameProcessed)
         end)
     end
 
+    -- GRENADE
     if input.KeyCode == grenadeButton and canGrenade then
         canGrenade = false
 
@@ -138,6 +140,7 @@ UIS.InputBegan:Connect(function(input, gameProcessed)
         end)
     end
 
+    -- TASER
     if input.KeyCode == taserButton and canTaser then
         canTaser = false
 
@@ -156,6 +159,7 @@ UIS.InputBegan:Connect(function(input, gameProcessed)
         end)
     end
 
+    -- RPG MACRO
     if input.KeyCode == rpgMacroButton and canRPGMacro then
         canRPGMacro = false
 
