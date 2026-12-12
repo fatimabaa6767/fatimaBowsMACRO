@@ -1,3 +1,4 @@
+
 local UIS = game:GetService("UserInputService")
 local VIM = game:GetService("VirtualInputManager")
 
@@ -50,16 +51,14 @@ UIS.InputBegan:Connect(function(input, gameProcessed)
         canSnow = false
 
         -- TOP SNOW
-        -- Slightly left and higher
         pressKey(Enum.KeyCode.Three)
         tapAtOffset(-55, -18)
 
         task.wait(0.05)
 
         -- BOTTOM SNOW
-        -- Slightly right and lower
         pressKey(Enum.KeyCode.Four)
-        tapAtOffset(25, 8)
+        tapAtOffset(25, -18)
 
         task.wait(0.05)
 
