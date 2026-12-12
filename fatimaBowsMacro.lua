@@ -21,8 +21,8 @@ local canGrenade = true
 local canTaser = true
 local canRPGMacro = true
 
--- PARALLEL SNOW POSITIONS
--- All three are at the same height: no V shape
+-- DIRECT + PARALLEL SNOW
+-- All 3 snow taps are on the EXACT same Y level.
 local function snowTap(xOffset, yOffset)
     local camera = workspace.CurrentCamera
     local size = camera.ViewportSize
@@ -53,22 +53,25 @@ end
 UIS.InputBegan:Connect(function(input, gameProcessed)
     if gameProcessed then return end
 
-    -- SNOW: PARALLEL / FLAT
+    -- SNOW: DIRECT + PARALLEL
     if input.KeyCode == snowButton and canSnow then
         canSnow = false
 
+        -- Left snow
         pressKey(Enum.KeyCode.Three)
-        snowTap(-20, -12)
+        snowTap(-20, 0)
 
         task.wait(0.05)
 
+        -- Right snow
         pressKey(Enum.KeyCode.Four)
-        snowTap(20, -12)
+        snowTap(20, 0)
 
         task.wait(0.05)
 
+        -- Center snow
         pressKey(Enum.KeyCode.Two)
-        snowTap(0, -12)
+        snowTap(0, 0)
 
         task.delay(snowCooldown, function()
             canSnow = true
