@@ -46,23 +46,23 @@ UIS.InputBegan:Connect(function(input, gameProcessed)
     if gameProcessed then return end
 
     -- SNOW
-    -- SAME STRAIGHT/PARALLEL DIRECTION
+    -- CLOSE PARALLEL
     -- SAME HEIGHT
-    -- VERY CLOSE TIMING
+    -- SLIGHT SEPARATION
     if input.KeyCode == snowButton and canSnow then
         canSnow = false
 
         task.spawn(function()
-            -- FIRST SNOW
+            -- LEFT SNOW
             pressKey(Enum.KeyCode.Three)
-            tapAtOffset(0, -35)
+            tapAtOffset(-7, -35)
 
-            -- VERY SMALL DELAY
+            -- VERY CLOSE TIMING
             task.wait(0.01)
 
-            -- SECOND SNOW
+            -- RIGHT SNOW
             pressKey(Enum.KeyCode.Four)
-            tapAtOffset(0, -35)
+            tapAtOffset(7, -35)
 
             -- RETURN TO NORMAL
             task.wait(0.05)
