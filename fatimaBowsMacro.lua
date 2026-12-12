@@ -1,4 +1,3 @@
-
 local UIS = game:GetService("UserInputService")
 local VIM = game:GetService("VirtualInputManager")
 
@@ -46,24 +45,32 @@ end
 UIS.InputBegan:Connect(function(input, gameProcessed)
     if gameProcessed then return end
 
-    -- SNOW: STRAIGHT + HIGHER
+    -- SNOW
+    -- SAME STRAIGHT/PARALLEL DIRECTION
+    -- SAME HEIGHT
+    -- VERY CLOSE TIMING
     if input.KeyCode == snowButton and canSnow then
         canSnow = false
 
         task.spawn(function()
+            -- FIRST SNOW
             pressKey(Enum.KeyCode.Three)
             tapAtOffset(0, -35)
 
-            task.wait(0.08)
+            -- VERY SMALL DELAY
+            task.wait(0.01)
 
+            -- SECOND SNOW
             pressKey(Enum.KeyCode.Four)
             tapAtOffset(0, -35)
 
-            task.wait(0.06)
+            -- RETURN TO NORMAL
+            task.wait(0.05)
 
             pressKey(Enum.KeyCode.Two)
             tapCenter()
 
+            task.wait(snowCooldown)
             canSnow = true
         end)
     end
@@ -176,5 +183,3 @@ UIS.InputBegan:Connect(function(input, gameProcessed)
         end)
     end
 end)
-
-print("Macro Loaded!")
