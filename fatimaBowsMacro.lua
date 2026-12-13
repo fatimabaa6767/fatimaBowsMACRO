@@ -58,14 +58,14 @@ UIS.InputBegan:Connect(function(input, gameProcessed)
         task.spawn(function()
             -- FIRST SNOW
             pressKey(Enum.KeyCode.Three)
-            tapAtOffset(-15, -20)
+            tapAtOffset(-15, 0)
 
             -- WAIT SO THE FIRST SNOW FIRES BEFORE THE SECOND
             task.wait(snowShotDelay)
 
             -- SECOND SNOW
             pressKey(Enum.KeyCode.Four)
-            tapAtOffset(15, -20)
+            tapAtOffset(15, 0)
 
             -- RETURN TO NORMAL
             task.wait(0.05)
