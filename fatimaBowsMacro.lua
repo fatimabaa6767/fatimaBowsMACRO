@@ -53,27 +53,20 @@ end
 UIS.InputBegan:Connect(function(input, gameProcessed)
     if gameProcessed then return end
 
-    -- SNOW
-    -- WIDER PARALLEL
-    -- SAME HEIGHT
-    -- SHOOT SEPARATELY, ONE AFTER THE OTHER
+    -- SNOW: use the same PC-style timing as commit d4ea0280
     if input.KeyCode == snowButton and canSnow then
         canSnow = false
 
         task.spawn(function()
-            -- BOTH SNOWS: fire with an ultra-short PC-style gap
-            -- This gives slot 3 time to register while making the shots
-            -- appear nearly simultaneous.
             pressKey(Enum.KeyCode.Three)
-            tapAtOffset(-snowAimX, snowAimY)
+            tapCenter()
 
-            task.wait(0.01)
+            task.wait(0.06)
 
             pressKey(Enum.KeyCode.Four)
-            tapAtOffset(snowAimX, snowAimY)
+            tapCenter()
 
-            -- RETURN TO NORMAL
-            task.wait(0.05)
+            task.wait(0.04)
 
             pressKey(Enum.KeyCode.Two)
             tapCenter()
