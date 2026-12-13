@@ -19,7 +19,7 @@ local snowShotDelay = 0.08
 
 -- PC-style snow aim compensation for controller/iPad
 -- Keeps the snow parallel while slightly compensating for projectile drop.
-local snowAimX = 15
+local snowAimX = 10
 local snowAimY = -8
 
 local canSnow = true
