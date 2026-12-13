@@ -21,21 +21,6 @@ local canGrenade = true
 local canTaser = true
 local canRPGMacro = true
 
--- SNOW AIM SETTINGS
-local snowLeftX = -10
-local snowRightX = 10
-local snowAimY = -8
-
-local function tapAtOffset(offsetX, offsetY)
-    local camera = workspace.CurrentCamera
-    local size = camera.ViewportSize
-    local tapX = (size.X / 2) + offsetX
-    local tapY = (size.Y / 2) + offsetY
-
-    VIM:SendMouseButtonEvent(tapX, tapY, 0, true, game, 0)
-    VIM:SendMouseButtonEvent(tapX, tapY, 0, false, game, 0)
-end
-
 local function tapCenter()
     local camera = workspace.CurrentCamera
     local size = camera.ViewportSize
@@ -58,17 +43,17 @@ UIS.InputBegan:Connect(function(input, gameProcessed)
         canSnow = false
 
         pressKey(Enum.KeyCode.Three)
-        tapAtOffset(snowLeftX, snowAimY)
+        tapCenter()
 
-        task.wait(0.05)
+        task.wait(0.06)
 
         pressKey(Enum.KeyCode.Four)
-        tapAtOffset(snowRightX, snowAimY)
+        tapCenter()
 
-        task.wait(0.05)
+        task.wait(0.04)
 
         pressKey(Enum.KeyCode.Two)
-        tapAtOffset(0, snowAimY)
+        tapCenter()
 
         task.delay(snowCooldown, function()
             canSnow = true
