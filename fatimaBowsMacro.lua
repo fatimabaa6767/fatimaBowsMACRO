@@ -61,14 +61,10 @@ UIS.InputBegan:Connect(function(input, gameProcessed)
         canSnow = false
 
         task.spawn(function()
-            -- FIRST SNOW
+            -- BOTH SNOWS: fire together
             pressKey(Enum.KeyCode.Three)
             tapAtOffset(-snowAimX, snowAimY)
 
-            -- WAIT SO THE FIRST SNOW FIRES BEFORE THE SECOND
-            task.wait(snowShotDelay)
-
-            -- SECOND SNOW
             pressKey(Enum.KeyCode.Four)
             tapAtOffset(snowAimX, snowAimY)
 
