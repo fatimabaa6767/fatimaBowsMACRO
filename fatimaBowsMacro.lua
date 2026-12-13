@@ -61,9 +61,13 @@ UIS.InputBegan:Connect(function(input, gameProcessed)
         canSnow = false
 
         task.spawn(function()
-            -- BOTH SNOWS: fire together
+            -- BOTH SNOWS: fire with an ultra-short PC-style gap
+            -- This gives slot 3 time to register while making the shots
+            -- appear nearly simultaneous.
             pressKey(Enum.KeyCode.Three)
             tapAtOffset(-snowAimX, snowAimY)
+
+            task.wait(0.01)
 
             pressKey(Enum.KeyCode.Four)
             tapAtOffset(snowAimX, snowAimY)
